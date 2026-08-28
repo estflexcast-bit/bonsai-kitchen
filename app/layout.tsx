@@ -1,0 +1,149 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { siteConfig } from "@/lib/config";
+import MobileNav from "./components/MobileNav";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: `${siteConfig.name} | ${siteConfig.tagline}`,
+  description: siteConfig.description,
+  verification: {
+    google: "XO67ySeVjfX484yVvMgbifgS1Fl7CDoxmnQk4UR-5Z0",
+  },
+};
+
+const navLinks = [
+  { href: "/",       label: "ホーム"   },
+  { href: "/menu",   label: "メニュー" },
+  { href: "/news",   label: "お知らせ" },
+  { href: "/access", label: "店舗情報" },
+  { href: "/order",  label: "ご注文"   },
+];
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="ja" className="h-full">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+
+        {/* ── ヘッダー ── */}
+        <header
+          className="sticky top-0 z-50"
+          style={{ backgroundColor: "#FAFAF8", borderBottom: "1px solid #DDD8D0", boxShadow: "0 1px 8px rgba(26,18,8,0.07)" }}
+        >
+          {/* 最上部の朱線 */}
+          <div style={{ height: "2px", background: "linear-gradient(90deg, transparent 5%, #8B1A1A 30%, #8B1A1A 70%, transparent 95%)" }} />
+
+          <div className="max-w-5xl mx-auto px-6">
+            <div className="flex items-center justify-between h-14">
+
+              {/* ロゴ */}
+              <Link href="/" className="flex items-center gap-2 group">
+                <img
+                  src="/logo.png"
+                  alt="BONSAI KITCHEN TAKAMATSU"
+                  style={{ width: "2.6rem", height: "2.6rem", opacity: 1 }}
+                />
+                <div>
+                  <p
+                    className="font-bold tracking-[0.3em] leading-none"
+                    style={{ fontFamily: "'Noto Serif JP', serif", color: "#1A1208", fontSize: "0.88rem" }}
+                  >
+                    BONSAI KITCHEN
+                  </p>
+                  <p
+                    className="tracking-[0.4em] leading-none mt-0.5"
+                    style={{ color: "#8A7D72", fontSize: "0.48rem" }}
+                  >
+                    TAKAMATSU
+                  </p>
+                </div>
+              </Link>
+
+              {/* デスクトップナビ */}
+              <nav className="hidden md:flex items-center gap-8">
+                {navLinks.map((l) => (
+                  <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>
+                ))}
+                <Link
+                  href="/order"
+                  className="text-xs font-bold tracking-widest px-4 py-1.5 transition-opacity hover:opacity-80"
+                  style={{
+                    backgroundColor: "#06C755",
+                    color: "#fff",
+                    fontFamily: "'Noto Serif JP', serif",
+                  }}
+                >
+                  LINE注文
+                </Link>
+              </nav>
+
+              <MobileNav />
+            </div>
+          </div>
+
+        </header>
+
+        <main className="flex-1">{children}</main>
+
+        {/* ── フッター ── */}
+        <footer style={{ backgroundColor: "rgba(244,240,232,0.88)", backdropFilter: "blur(2px)", borderTop: "1px solid #DDD8D0" }}>
+          <div style={{ height: "2px", background: "linear-gradient(90deg, transparent 5%, #8B1A1A 30%, #8B1A1A 70%, transparent 95%)" }} />
+          <div className="max-w-5xl mx-auto px-6 py-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <img src="/logo.png" alt="logo" style={{ width: "2rem", height: "2rem", opacity: 0.7 }} />
+                  <div>
+                    <p className="font-bold tracking-[0.25em] leading-none" style={{ color: "#1A1208", fontFamily: "'Noto Serif JP', serif", fontSize: "0.82rem" }}>
+                      {siteConfig.name}
+                    </p>
+                    <p className="tracking-[0.35em] leading-none mt-0.5" style={{ color: "#8A7D72", fontSize: "0.44rem" }}>TAKAMATSU</p>
+                  </div>
+                </div>
+                <p className="text-xs leading-loose" style={{ color: "#8A7D72" }}>
+                  毎朝丁寧に仕込む、<br />心を込めた手作り弁当。
+                </p>
+              </div>
+
+              <div>
+                <p className="en-label mb-3">HOURS</p>
+                <p className="text-xs leading-loose" style={{ color: "#8A7D72" }}>
+                  {siteConfig.hours.lunch.label}　{siteConfig.hours.lunch.time}<br />
+                  <span style={{ fontSize: "0.68rem" }}>（{siteConfig.hours.lunch.days}）</span><br />
+                  {siteConfig.hours.dinner.label}　{siteConfig.hours.dinner.time}<br />
+                  <span style={{ fontSize: "0.68rem" }}>（{siteConfig.hours.dinner.days}）</span>
+                </p>
+              </div>
+
+              <div>
+                <p className="en-label mb-3">CONTACT</p>
+                <p className="text-xs leading-loose" style={{ color: "#8A7D72" }}>
+                  {siteConfig.contact.address.zip}<br />
+                  {siteConfig.contact.address.full}<br />
+                  {siteConfig.contact.phone}（店舗）<br />
+                  {siteConfig.contact.phoneMobile}（携帯）
+                </p>
+              </div>
+            </div>
+
+            <div style={{ borderTop: "1px solid #DDD8D0", paddingTop: "1.5rem" }}>
+              <p className="text-center" style={{ color: "#8A7D72", fontSize: "0.62rem", letterSpacing: "0.3em" }}>
+                © {new Date().getFullYear()} {siteConfig.name}
+              </p>
+            </div>
+          </div>
+        </footer>
+
+      </body>
+    </html>
+  );
+}

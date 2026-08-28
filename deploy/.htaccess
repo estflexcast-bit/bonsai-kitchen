@@ -1,0 +1,23 @@
+# === BONSAI KITCHEN / お名前.com レンタルサーバー用 .htaccess ===
+# サーバーのドキュメントルート（例: public_html/ 直下）に、out/ の中身と一緒に置く
+
+# 404ページ（Next static export が out/404.html を生成）
+ErrorDocument 404 /404.html
+
+# ディレクトリのデフォルト（trailingSlash:true で out/menu/index.html 形式になる）
+DirectoryIndex index.html
+
+# HTTPS 強制（※お名前.com側で無料SSLを有効化・反映してから、下のコメントを外す）
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 静的アセットのキャッシュ（任意）
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png        "access plus 30 days"
+  ExpiresByType image/jpeg       "access plus 30 days"
+  ExpiresByType image/svg+xml    "access plus 30 days"
+  ExpiresByType text/css         "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>

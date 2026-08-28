@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper:      #FAFAF8;
+  --color-paper-2:    #F4F0E8;
+  --color-ink:        #1A1208;
+  --color-ink-mid:    #5C5248;
+  --color-ink-soft:   #8A7D72;
+  --color-seal:       #8B1A1A;
+  --color-border:     #DDD8D0;
+  --color-border-lt:  #ECEAE5;
+  --font-serif:       "Noto Serif JP", serif;
+  --font-sans:        "Noto Sans JP", sans-serif;
+}
+
+/* ── ベース ── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: #FAFAF8;
+  color: #1A1208;
+  font-family: "Noto Sans JP", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── 和紙テクスチャ ── */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("/washi-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* コンテンツはz-index: 1以上に */
+header, main, footer, .above-texture { position: relative; z-index: 1; }
+
+/* ── ユーティリティ ── */
+
+/* 朱印の横線 */
+.seal-rule {
+  height: 1px;
+  background: #8B1A1A;
+  opacity: 0.5;
+}
+
+/* 小見出し英字ラベル */
+.en-label {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.55em;
+  color: #8A7D72;
+  text-transform: uppercase;
+}
+
+/* 朱印スタンプ */
+.hanko {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #8B1A1A;
+  color: #8B1A1A;
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 0.18em 0.6em;
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+/* 薄墨カード */
+.paper-card {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid #DDD8D0;
+  backdrop-filter: blur(2px);
+}
+
+/* ナビリンク */
+.nav-link {
+  font-family: "Noto Serif JP", serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: #5C5248;
+  transition: color 0.2s;
+}
+.nav-link:hover { color: #1A1208; }
+
+/* セクション間の和線 */
+.wa-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.wa-divider::before,
+.wa-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #DDD8D0;
+}
