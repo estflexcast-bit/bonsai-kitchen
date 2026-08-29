@@ -1,3 +1,5 @@
+import MenuThumb from "./MenuThumb";
+
 type MenuItem = {
   name: string;
   price: string;
@@ -88,36 +90,8 @@ const timeBlocks: TimeBlock[] = [
 function ItemRow({ item }: { item: MenuItem }) {
   return (
     <li className="flex items-center gap-4 py-3" style={{ borderBottom: "1px dotted #DDD8D0" }}>
-      {/* サムネイル */}
-      <div
-        className="shrink-0 relative overflow-hidden"
-        style={{ width: "3.6rem", height: "3.6rem", borderRadius: "3px", border: "1px solid #DDD8D0", backgroundColor: "#F4F0E8" }}
-      >
-        {item.img ? (
-          <img
-            src={`/menu/${item.img}.jpg`}
-            alt={item.name}
-            loading="lazy"
-            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
-          />
-        ) : (
-          <div className="w-full h-full flex items-center justify-center" style={{ fontSize: "1.5rem", opacity: 0.4 }}>
-            🍱
-          </div>
-        )}
-        {item.mystery && (
-          <div
-            className="absolute inset-0 flex items-center justify-center"
-            style={{ backgroundColor: "rgba(26,18,8,0.6)" }}
-          >
-            <span
-              style={{ color: "#F4F0E8", fontSize: "1.7rem", fontWeight: 700, lineHeight: 1, fontFamily: "'Noto Serif JP', serif", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}
-            >
-              ？
-            </span>
-          </div>
-        )}
-      </div>
+      {/* サムネイル（クリックで拡大） */}
+      <MenuThumb img={item.img} name={item.name} mystery={item.mystery} />
 
       {/* 品名・価格 */}
       <div className="flex-1 flex items-baseline gap-3 min-w-0">
