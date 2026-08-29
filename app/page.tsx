@@ -1,9 +1,20 @@
 import Link from "next/link";
 
-const featuredMenu = [
-  { name: "唐揚げ弁当",   price: "680", from: false, desc: "サクッとジューシーな唐揚げ弁当。ポテサラ・小鉢付きのボリューム満点な一品。", tag: "人気No.1" },
-  { name: "盆栽弁当",     price: "980", from: true,  desc: "BONSAI KITCHENの心を込めた特製弁当。厳選おかずを彩りよく詰め合わせた逸品。", tag: "看板"     },
-  { name: "チキン南蛮弁当", price: "720", from: false, desc: "ふんわりチキン南蛮に自家製タルタルソースをたっぷりと。",                     tag: "おすすめ" },
+type Featured = {
+  name: string;
+  price: string;
+  from?: boolean;
+  img?: string;      // /menu/<slug>.jpg（無い場合はプレースホルダ）
+  mystery?: boolean; // 画像の上に「？」（日替わり弁当）
+  desc: string;
+  tag: string;
+};
+
+const featuredMenu: Featured[] = [
+  { name: "チキン南蛮弁当", price: "720", img: "chicken-nanban", desc: "ふんわりチキン南蛮に、自家製タルタルソースをたっぷりと。一番人気の看板メニュー。", tag: "人気No.1" },
+  { name: "盆栽弁当",     price: "980", from: true, desc: "BONSAI KITCHENの心を込めた特製弁当。厳選おかずを彩りよく詰め合わせた逸品。", tag: "看板" },
+  { name: "初恋弁当",     price: "820", desc: "素材を活かした、心ときめく看板弁当。ちょっと特別な日にも。", tag: "看板" },
+  { name: "日替わり弁当", price: "720", img: "higawari-bento", mystery: true, desc: "その日いちばんの食材で仕立てる特製弁当。何が届くかはお楽しみ。", tag: "おすすめ" },
 ];
 
 const latestNews = [
@@ -113,16 +124,32 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {featuredMenu.map((item) => (
             <div key={item.name} className="paper-card overflow-hidden hover:shadow-sm transition-shadow">
               <div
-                className="h-40 flex items-center justify-center relative"
-                style={{ backgroundColor: "#F4F0E8", borderBottom: "1px solid #DDD8D0" }}
+                className="h-40 relative overflow-hidden"
+                style={{ backgroundColor: item.img ? "#fff" : "#F4F0E8", borderBottom: "1px solid #DDD8D0" }}
               >
-                <div className="absolute inset-0 opacity-[0.15]" style={{ backgroundImage: "radial-gradient(#8A7D72 0.8px, transparent 0.8px)", backgroundSize: "14px 14px" }} />
-                <span style={{ fontSize: "3rem", opacity: 0.55, position: "relative" }}>🍱</span>
-                <span className="hanko absolute top-3 left-3" style={{ fontSize: "0.55rem", padding: "0.1em 0.4em" }}>{item.tag}</span>
+                {item.img ? (
+                  <img
+                    src={`/menu/${item.img}.jpg`}
+                    alt={item.name}
+                    loading="lazy"
+                    style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", display: "block" }}
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center relative">
+                    <div className="absolute inset-0 opacity-[0.15]" style={{ backgroundImage: "radial-gradient(#8A7D72 0.8px, transparent 0.8px)", backgroundSize: "14px 14px" }} />
+                    <span style={{ fontSize: "3rem", opacity: 0.55, position: "relative" }}>🍱</span>
+                  </div>
+                )}
+                {item.mystery && (
+                  <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: "rgba(26,18,8,0.55)" }}>
+                    <span style={{ color: "#F4F0E8", fontSize: "3rem", fontWeight: 700, fontFamily: "'Noto Serif JP', serif", textShadow: "0 2px 8px rgba(0,0,0,0.4)" }}>？</span>
+                  </div>
+                )}
+                <span className="hanko absolute top-3 left-3" style={{ fontSize: "0.55rem", padding: "0.1em 0.4em", zIndex: 2 }}>{item.tag}</span>
               </div>
               <div className="p-5">
                 <div className="seal-rule mb-3" />
