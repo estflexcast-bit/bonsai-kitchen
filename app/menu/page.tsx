@@ -91,7 +91,7 @@ function ItemRow({ item }: { item: MenuItem }) {
   return (
     <li className="flex items-center gap-4 py-3" style={{ borderBottom: "1px dotted #DDD8D0" }}>
       {/* サムネイル（クリックで拡大） */}
-      <MenuThumb img={item.img} name={item.name} mystery={item.mystery} />
+      <MenuThumb img={item.img} name={item.name} price={item.price} from={item.from} mystery={item.mystery} />
 
       {/* 品名・価格 */}
       <div className="flex-1 flex items-baseline gap-3 min-w-0">

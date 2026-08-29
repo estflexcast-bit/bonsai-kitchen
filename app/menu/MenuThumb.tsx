@@ -1,16 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 type Props = {
   img?: string;      // /menu/<slug>.jpg のスラッグ
   name: string;
+  price?: string;    // 拡大時に商品名の横へ表示
+  from?: boolean;    // 「〜」表記
   mystery?: boolean; // 画像の上に「？」（日替わり弁当）
 };
 
 // メニューのサムネイル。画像は商品全体を中央表示（contain）。
 // クリックで拡大（ライトボックス）。画像が無い品は 🍱 プレースホルダ（クリック不可）。
-export default function MenuThumb({ img, name, mystery }: Props) {
+export default function MenuThumb({ img, name, price, from, mystery }: Props) {
   const [open, setOpen] = useState(false);
   const src = img ? `/menu/${img}.jpg` : null;
 
@@ -68,21 +71,67 @@ export default function MenuThumb({ img, name, mystery }: Props) {
         )}
       </div>
 
-      {/* ライトボックス（拡大表示） */}
-      {open && src && (
+      {/* ライトボックス（拡大表示）— Portalでbody直下に描画し、画面中央へ固定（PC/スマホ共通） */}
+      {open && src && createPortal(
         <div
           onClick={() => setOpen(false)}
-          className="fixed inset-0 flex items-center justify-center p-6"
-          style={{ zIndex: 100, backgroundColor: "rgba(26,18,8,0.85)", backdropFilter: "blur(2px)" }}
           role="dialog"
           aria-modal="true"
           aria-label={`${name}の写真`}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 100,
+            backgroundColor: "rgba(26,18,8,0.85)",
+            backdropFilter: "blur(2px)",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "1rem",
+            padding: "clamp(1rem, 4vw, 2.5rem)",
+            boxSizing: "border-box",
+          }}
         >
-          <div className="relative" style={{ maxWidth: "min(92vw, 720px)", maxHeight: "86vh" }} onClick={(e) => e.stopPropagation()}>
+          {/* 閉じるボタン（画面右上に固定） */}
+          <button
+            onClick={(e) => { e.stopPropagation(); setOpen(false); }}
+            aria-label="閉じる"
+            style={{
+              position: "fixed",
+              top: "0.9rem",
+              right: "1rem",
+              color: "#F4F0E8",
+              fontSize: "2rem",
+              lineHeight: 1,
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              padding: "0.2rem 0.6rem",
+              zIndex: 101,
+            }}
+          >
+            ×
+          </button>
+
+          {/* 画像（比率維持・画面内に収まる） */}
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{ position: "relative", display: "flex", maxWidth: "min(94vw, 760px)", maxHeight: "76vh" }}
+          >
             <img
               src={src}
               alt={name}
-              style={{ maxWidth: "min(92vw, 720px)", maxHeight: "80vh", width: "auto", height: "auto", objectFit: "contain", display: "block", margin: "0 auto", borderRadius: "4px", boxShadow: "0 12px 48px rgba(0,0,0,0.55)" }}
+              style={{
+                maxWidth: "min(94vw, 760px)",
+                maxHeight: "76vh",
+                width: "auto",
+                height: "auto",
+                objectFit: "contain",
+                display: "block",
+                borderRadius: "4px",
+                boxShadow: "0 12px 48px rgba(0,0,0,0.55)",
+              }}
             />
             {mystery && (
               <div className="absolute inset-0 flex items-center justify-center" style={{ backgroundColor: "rgba(26,18,8,0.6)", borderRadius: "4px" }}>
@@ -91,18 +140,23 @@ export default function MenuThumb({ img, name, mystery }: Props) {
                 </span>
               </div>
             )}
-            <p className="text-center" style={{ marginTop: "0.9rem", color: "#F4F0E8", fontSize: "0.9rem", fontFamily: "'Noto Serif JP', serif", letterSpacing: "0.1em" }}>
-              {name}
-            </p>
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="閉じる"
-              style={{ position: "absolute", top: "-2.8rem", right: "0", color: "#F4F0E8", fontSize: "1.8rem", lineHeight: 1, background: "none", border: "none", cursor: "pointer", padding: "0.2rem 0.5rem" }}
-            >
-              ×
-            </button>
           </div>
-        </div>
+
+          {/* キャプション：商品名 ＋ 金額 */}
+          <p
+            onClick={(e) => e.stopPropagation()}
+            style={{ margin: 0, textAlign: "center", color: "#F4F0E8", fontFamily: "'Noto Serif JP', serif" }}
+          >
+            <span style={{ fontSize: "1rem", letterSpacing: "0.08em" }}>{name}</span>
+            {price && (
+              <span style={{ marginLeft: "1rem", fontSize: "1rem", fontWeight: 700 }}>
+                ¥{price}{from ? "〜" : ""}
+                <span style={{ fontSize: "0.72rem", fontWeight: 400, marginLeft: "0.2rem", opacity: 0.85 }}>（税込）</span>
+              </span>
+            )}
+          </p>
+        </div>,
+        document.body
       )}
     </>
   );
