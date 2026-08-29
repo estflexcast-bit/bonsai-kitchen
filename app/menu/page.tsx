@@ -31,7 +31,7 @@ const timeBlocks: TimeBlock[] = [
         items: [
           { name: "唐揚げ弁当",     price: "680", img: "karaage-bento" },
           { name: "牛スタミナ弁当", price: "820", img: "gyu-stamina-bento" },
-          { name: "のり弁当",       price: "580" },
+          { name: "のり弁当",       price: "580", img: "nori-bento" },
           { name: "チキン南蛮弁当", price: "720", img: "chicken-nanban" },
           { name: "おにぎり弁当",   price: "450", img: "onigiri-bento" },
           { name: "日替わり弁当",   price: "720", img: "higawari-bento", mystery: true },
@@ -40,7 +40,7 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "予約注文",
         items: [
-          { name: "盆栽弁当", price: "980", from: true, img: "bonsai-bento" },
+          { name: "盆栽弁当", price: "980", from: true },
           { name: "初恋弁当", price: "820" },
         ],
       },
