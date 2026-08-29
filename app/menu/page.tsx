@@ -1,8 +1,10 @@
 type MenuItem = {
   name: string;
   price: string;
-  from?: boolean;   // 「〜」表記（〇〇円から）
+  from?: boolean;    // 「〜」表記（〇〇円から）
   note?: string;
+  img?: string;      // /menu/<slug>.jpg のスラッグ（無い場合はプレースホルダ）
+  mystery?: boolean; // 画像の上に「？」を重ねる（日替わり弁当）
 };
 
 type MenuSection = {
@@ -27,28 +29,28 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "お弁当メニュー",
         items: [
-          { name: "唐揚げ弁当",     price: "680" },
-          { name: "牛スタミナ弁当", price: "820" },
+          { name: "唐揚げ弁当",     price: "680", img: "karaage-bento" },
+          { name: "牛スタミナ弁当", price: "820", img: "gyu-stamina-bento" },
           { name: "のり弁当",       price: "580" },
-          { name: "チキン南蛮弁当", price: "720" },
-          { name: "おにぎり弁当",   price: "450" },
-          { name: "日替わり弁当",   price: "720" },
+          { name: "チキン南蛮弁当", price: "720", img: "chicken-nanban" },
+          { name: "おにぎり弁当",   price: "450", img: "onigiri-bento" },
+          { name: "日替わり弁当",   price: "720", img: "higawari-bento", mystery: true },
         ],
       },
       {
         title: "予約注文",
         items: [
-          { name: "盆栽弁当", price: "980", from: true },
+          { name: "盆栽弁当", price: "980", from: true, img: "bonsai-bento" },
           { name: "初恋弁当", price: "820" },
         ],
       },
       {
         title: "テイクアウト",
         items: [
-          { name: "コロッケ（２個）",   price: "150" },
-          { name: "フライドポテト",     price: "250", note: "皮付き・皮無し選べます" },
-          { name: "ずりフライ",         price: "180" },
-          { name: "ハッシュドポテト",   price: "120" },
+          { name: "コロッケ（２個）",   price: "150", img: "korokke" },
+          { name: "フライドポテト",     price: "250", note: "皮付き・皮無し選べます", img: "potato" },
+          { name: "ずりフライ",         price: "180", img: "zuri-fry" },
+          { name: "ハッシュドポテト",   price: "120", img: "hash-potato" },
         ],
       },
     ],
@@ -62,21 +64,21 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "お弁当メニュー",
         items: [
-          { name: "チキン南蛮弁当", price: "720" },
-          { name: "唐揚げ弁当",     price: "680" },
-          { name: "日替わり弁当",   price: "720" },
+          { name: "チキン南蛮弁当", price: "720", img: "chicken-nanban" },
+          { name: "唐揚げ弁当",     price: "680", img: "karaage-bento" },
+          { name: "日替わり弁当",   price: "720", img: "higawari-bento", mystery: true },
         ],
       },
       {
         title: "テイクアウト",
         items: [
-          { name: "コロッケ（２個）",       price: "150" },
-          { name: "フライドポテト",         price: "250", note: "皮付き・皮無し選べます" },
-          { name: "ハッシュドポテト",       price: "120" },
-          { name: "ずりフライ",             price: "180" },
-          { name: "唐揚げ（２個）",         price: "180" },
-          { name: "ヤンニョムチキン（２個）", price: "350" },
-          { name: "クリスピーチキン（２個）", price: "320" },
+          { name: "コロッケ（２個）",       price: "150", img: "korokke" },
+          { name: "フライドポテト",         price: "250", note: "皮付き・皮無し選べます", img: "potato" },
+          { name: "ハッシュドポテト",       price: "120", img: "hash-potato" },
+          { name: "ずりフライ",             price: "180", img: "zuri-fry" },
+          { name: "唐揚げ（２個）",         price: "180", img: "karaage" },
+          { name: "ヤンニョムチキン（２個）", price: "350", img: "yangnyeom-chicken" },
+          { name: "クリスピーチキン（２個）", price: "320", img: "crispy-chicken" },
         ],
       },
     ],
@@ -85,20 +87,54 @@ const timeBlocks: TimeBlock[] = [
 
 function ItemRow({ item }: { item: MenuItem }) {
   return (
-    <li className="flex items-baseline gap-3 py-3" style={{ borderBottom: "1px dotted #DDD8D0" }}>
-      <span className="text-sm shrink-0" style={{ fontFamily: "'Noto Serif JP', serif", color: "#1A1208" }}>
-        {item.name}
-      </span>
-      {item.note && (
-        <span className="text-[10px] shrink-0" style={{ color: "#8A7D72" }}>
-          （{item.note}）
+    <li className="flex items-center gap-4 py-3" style={{ borderBottom: "1px dotted #DDD8D0" }}>
+      {/* サムネイル */}
+      <div
+        className="shrink-0 relative overflow-hidden"
+        style={{ width: "3.6rem", height: "3.6rem", borderRadius: "3px", border: "1px solid #DDD8D0", backgroundColor: "#F4F0E8" }}
+      >
+        {item.img ? (
+          <img
+            src={`/menu/${item.img}.jpg`}
+            alt={item.name}
+            loading="lazy"
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center" style={{ fontSize: "1.5rem", opacity: 0.4 }}>
+            🍱
+          </div>
+        )}
+        {item.mystery && (
+          <div
+            className="absolute inset-0 flex items-center justify-center"
+            style={{ backgroundColor: "rgba(26,18,8,0.6)" }}
+          >
+            <span
+              style={{ color: "#F4F0E8", fontSize: "1.7rem", fontWeight: 700, lineHeight: 1, fontFamily: "'Noto Serif JP', serif", textShadow: "0 1px 4px rgba(0,0,0,0.4)" }}
+            >
+              ？
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* 品名・価格 */}
+      <div className="flex-1 flex items-baseline gap-3 min-w-0">
+        <span className="text-sm shrink-0" style={{ fontFamily: "'Noto Serif JP', serif", color: "#1A1208" }}>
+          {item.name}
         </span>
-      )}
-      <span className="flex-1" style={{ borderBottom: "1px dotted #DDD8D0", transform: "translateY(-0.25rem)" }} />
-      <span className="shrink-0" style={{ fontFamily: "'Noto Serif JP', serif" }}>
-        <span className="font-bold" style={{ color: "#1A1208" }}>¥{item.price}</span>
-        {item.from && <span className="text-xs" style={{ color: "#8A7D72" }}>〜</span>}
-      </span>
+        {item.note && (
+          <span className="text-[10px] shrink-0" style={{ color: "#8A7D72" }}>
+            （{item.note}）
+          </span>
+        )}
+        <span className="flex-1" style={{ borderBottom: "1px dotted #DDD8D0", transform: "translateY(-0.25rem)" }} />
+        <span className="shrink-0" style={{ fontFamily: "'Noto Serif JP', serif" }}>
+          <span className="font-bold" style={{ color: "#1A1208" }}>¥{item.price}</span>
+          {item.from && <span className="text-xs" style={{ color: "#8A7D72" }}>〜</span>}
+        </span>
+      </div>
     </li>
   );
 }
