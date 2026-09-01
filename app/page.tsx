@@ -12,8 +12,8 @@ type Featured = {
 
 const featuredMenu: Featured[] = [
   { name: "チキン南蛮弁当", price: "720", img: "chicken-nanban", desc: "ふんわりチキン南蛮に、自家製タルタルソースをたっぷりと。一番人気の看板メニュー。", tag: "人気No.1" },
-  { name: "盆栽弁当",     price: "980", from: true, desc: "BONSAI KITCHENの心を込めた特製弁当。厳選おかずを彩りよく詰め合わせた逸品。", tag: "看板" },
-  { name: "初恋弁当",     price: "820", desc: "素材を活かした、心ときめく看板弁当。ちょっと特別な日にも。", tag: "看板" },
+  { name: "盆栽弁当",     price: "980", from: true, img: "bonsai-bento", desc: "BONSAI KITCHENの心を込めた特製弁当。厳選おかずを彩りよく詰め合わせた逸品。", tag: "看板" },
+  { name: "初恋弁当",     price: "820", img: "hatsukoi-bento", desc: "素材を活かした、心ときめく看板弁当。ちょっと特別な日にも。", tag: "看板" },
   { name: "日替わり弁当", price: "720", img: "higawari-bento", mystery: true, desc: "その日いちばんの食材で仕立てる特製弁当。何が届くかはお楽しみ。", tag: "おすすめ" },
 ];
 

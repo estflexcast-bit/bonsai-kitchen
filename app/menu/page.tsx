@@ -42,8 +42,8 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "予約注文",
         items: [
-          { name: "盆栽弁当", price: "980", from: true },
-          { name: "初恋弁当", price: "820" },
+          { name: "盆栽弁当", price: "980", from: true, img: "bonsai-bento" },
+          { name: "初恋弁当", price: "820", img: "hatsukoi-bento" },
         ],
       },
       {
