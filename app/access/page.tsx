@@ -96,7 +96,7 @@ export default function AccessPage() {
           <p className="text-xs leading-loose" style={{ color: "#8A7D72" }}>
             ※ 水・日曜日は定休日です。事前のご注文は承ります。<br />
             ※ 年末年始・お盆等は臨時休業することがございます。<br />
-            詳しくはお知らせページをご確認ください。
+            詳しくはインスタグラムをご確認してください。
           </p>
         </div>
       </div>
