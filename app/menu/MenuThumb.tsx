@@ -58,8 +58,14 @@ export default function MenuThumb({ img, name, price, from, mystery }: Props) {
             style={{ width: "100%", height: "100%", objectFit: "contain", objectPosition: "center", display: "block" }}
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center" style={{ fontSize: "1.5rem", opacity: 0.4 }}>
-            🍱
+          <div className="w-full h-full flex items-center justify-center" style={{ padding: "0.45rem" }}>
+            {/* 写真が無い品はロゴを薄く暗めに表示（タップ不可） */}
+            <img
+              src="/logo.png"
+              alt={name}
+              aria-hidden="true"
+              style={{ width: "100%", height: "100%", objectFit: "contain", opacity: 0.28, filter: "grayscale(0.3) brightness(0.8)" }}
+            />
           </div>
         )}
         {mystery && src && (

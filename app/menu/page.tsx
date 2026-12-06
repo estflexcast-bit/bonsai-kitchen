@@ -42,17 +42,25 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "予約注文",
         items: [
-          { name: "盆栽弁当", price: "980", from: true, img: "bonsai-bento" },
-          { name: "初恋弁当", price: "820", img: "hatsukoi-bento" },
+          { name: "盆栽弁当（小）", price: "980",  img: "bonsai-bento" },
+          { name: "盆栽弁当（大）", price: "1280", img: "bonsai-bento-large" },
+          { name: "初恋弁当",       price: "820",  img: "hatsukoi-bento" },
         ],
       },
       {
         title: "テイクアウト",
         items: [
-          { name: "コロッケ（２個）",   price: "150", img: "korokke" },
-          { name: "フライドポテト",     price: "250", note: "皮付き・皮無し選べます", img: "potato" },
-          { name: "ずりフライ",         price: "180", img: "zuri-fry" },
-          { name: "ハッシュドポテト",   price: "120", img: "hash-potato" },
+          { name: "コロッケ（２個）",   price: "160", img: "korokke" },
+          { name: "フライドポテト",     price: "260", note: "皮付き・皮無し選べます", img: "potato" },
+          { name: "ずりフライ",         price: "190", img: "zuri-fry" },
+          { name: "ハッシュドポテト",   price: "130", img: "hash-potato" },
+        ],
+      },
+      {
+        title: "追加注文",
+        items: [
+          { name: "味噌汁", price: "110" },
+          { name: "お茶",   price: "160" },
         ],
       },
     ],
@@ -74,13 +82,20 @@ const timeBlocks: TimeBlock[] = [
       {
         title: "テイクアウト",
         items: [
-          { name: "コロッケ（２個）",       price: "150", img: "korokke" },
-          { name: "フライドポテト",         price: "250", note: "皮付き・皮無し選べます", img: "potato" },
-          { name: "ハッシュドポテト",       price: "120", img: "hash-potato" },
-          { name: "ずりフライ",             price: "180", img: "zuri-fry" },
-          { name: "唐揚げ（２個）",         price: "180", img: "karaage" },
-          { name: "ヤンニョムチキン（２個）", price: "350", img: "yangnyeom-chicken" },
-          { name: "クリスピーチキン（２個）", price: "320", img: "crispy-chicken" },
+          { name: "コロッケ（２個）",       price: "160", img: "korokke" },
+          { name: "フライドポテト",         price: "260", note: "皮付き・皮無し選べます", img: "potato" },
+          { name: "ハッシュドポテト",       price: "130", img: "hash-potato" },
+          { name: "ずりフライ",             price: "190", img: "zuri-fry" },
+          { name: "唐揚げ（２個）",         price: "190", img: "karaage" },
+          { name: "ヤンニョムチキン（２個）", price: "360", img: "yangnyeom-chicken" },
+          { name: "クリスピーチキン（２個）", price: "330", img: "crispy-chicken" },
+        ],
+      },
+      {
+        title: "追加注文",
+        items: [
+          { name: "味噌汁", price: "110" },
+          { name: "お茶",   price: "160" },
         ],
       },
     ],

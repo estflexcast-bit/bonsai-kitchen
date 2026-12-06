@@ -18,6 +18,7 @@ const featuredMenu: Featured[] = [
 ];
 
 const latestNews = [
+  { date: "2026.12.06", title: "テイクアウトメニュー価格改定のお知らせ" },
   { date: "2026.08.28", title: "営業時間を変更いたしました" },
   { date: "2026.08.01", title: "８月より営業時間変更します" },
   { date: "2026.07.01", title: "７月１日よりプレオープン！" },
