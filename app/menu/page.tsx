@@ -52,7 +52,7 @@ const timeBlocks: TimeBlock[] = [
         items: [
           { name: "コロッケ（２個）",   price: "160", img: "korokke" },
           { name: "フライドポテト",     price: "260", note: "皮付き・皮無し選べます", img: "potato" },
-          { name: "ずりフライ",         price: "190", img: "zuri-fry" },
+          { name: "ずりフライ",         price: "250", img: "zuri-fry" },
           { name: "ハッシュドポテト",   price: "130", img: "hash-potato" },
         ],
       },
@@ -85,7 +85,7 @@ const timeBlocks: TimeBlock[] = [
           { name: "コロッケ（２個）",       price: "160", img: "korokke" },
           { name: "フライドポテト",         price: "260", note: "皮付き・皮無し選べます", img: "potato" },
           { name: "ハッシュドポテト",       price: "130", img: "hash-potato" },
-          { name: "ずりフライ",             price: "190", img: "zuri-fry" },
+          { name: "ずりフライ",             price: "250", img: "zuri-fry" },
           { name: "唐揚げ（２個）",         price: "190", img: "karaage" },
           { name: "ヤンニョムチキン（２個）", price: "360", img: "yangnyeom-chicken" },
           { name: "クリスピーチキン（２個）", price: "330", img: "crispy-chicken" },
