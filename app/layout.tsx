@@ -4,12 +4,92 @@ import { siteConfig } from "@/lib/config";
 import MobileNav from "./components/MobileNav";
 import "./globals.css";
 
+const SITE_URL = "https://bonsaikitchen-takamatsu.jp";
+
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | ${siteConfig.tagline}`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: `${siteConfig.name} TAKAMATSU | ${siteConfig.tagline}（高松市田町）`,
+    template: `%s | ${siteConfig.name} 高松`,
+  },
   description: siteConfig.description,
+  alternates: { canonical: "/" },
   verification: {
     google: "XO67ySeVjfX484yVvMgbifgS1Fl7CDoxmnQk4UR-5Z0",
   },
+  openGraph: {
+    type: "website",
+    locale: "ja_JP",
+    url: SITE_URL,
+    siteName: `${siteConfig.name} TAKAMATSU`,
+    title: `${siteConfig.name} TAKAMATSU | ${siteConfig.tagline}`,
+    description: siteConfig.description,
+    images: [{ url: "/logo.png", alt: `${siteConfig.name} TAKAMATSU` }],
+  },
+};
+
+// ── 構造化データ（JSON-LD）：店舗情報＋サイト情報 ──
+const dayOfWeekMap: Record<string, string> = {
+  "月曜日": "Monday", "火曜日": "Tuesday", "水曜日": "Wednesday",
+  "木曜日": "Thursday", "金曜日": "Friday", "土曜日": "Saturday", "日曜日": "Sunday",
+};
+
+const openingHours = siteConfig.hours.weekly
+  .filter((d) => !d.closed)
+  .flatMap((d) =>
+    d.slots.map((slot) => {
+      const [opens, closes] = slot.split("〜");
+      return {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: dayOfWeekMap[d.day],
+        opens,
+        closes,
+      };
+    })
+  );
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Restaurant",
+      "@id": `${SITE_URL}/#restaurant`,
+      name: `${siteConfig.name} TAKAMATSU`,
+      alternateName: "盆栽キッチン",
+      url: SITE_URL,
+      image: `${SITE_URL}/logo.png`,
+      logo: `${SITE_URL}/logo.png`,
+      description: siteConfig.description,
+      servesCuisine: ["日本料理", "弁当", "お惣菜"],
+      priceRange: "¥450〜¥1,280",
+      telephone: siteConfig.contact.phone,
+      address: {
+        "@type": "PostalAddress",
+        postalCode: siteConfig.contact.address.zip.replace("〒", ""),
+        addressCountry: "JP",
+        addressRegion: "香川県",
+        addressLocality: "高松市",
+        streetAddress: "田町3-20",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 34.337297,
+        longitude: 134.045884,
+      },
+      hasMap: "https://www.google.com/maps/search/?api=1&query=34.337297,134.045884",
+      openingHoursSpecification: openingHours,
+      acceptsReservations: true,
+      takeaway: true,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: `${siteConfig.name} TAKAMATSU`,
+      url: SITE_URL,
+      inLanguage: "ja-JP",
+      publisher: { "@id": `${SITE_URL}/#restaurant` },
+    },
+  ],
 };
 
 const navLinks = [
@@ -32,6 +112,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body className="min-h-full flex flex-col">
+
+        {/* 構造化データ（JSON-LD） */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
 
         {/* ── ヘッダー ── */}
         <header

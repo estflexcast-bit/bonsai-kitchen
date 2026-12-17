@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "お知らせ",
+  description: "BONSAI KITCHEN TAKAMATSU（高松市田町）からの最新のお知らせ。営業時間の変更やメニュー・価格の改定情報をご案内します。",
+  alternates: { canonical: "/news" },
+};
+
 const newsItems = [
   { date: "2026.12.06", category: "メニュー", title: "テイクアウトメニュー価格改定のお知らせ",
     body: "いつもBONSAI KITCHEN TAKAMATSUをご利用いただき、誠にありがとうございます。\n諸般の事情により、テイクアウトメニューの価格を下記のとおり改定させていただきます。\n\n【対象】テイクアウトメニュー全品\n【変更内容】各商品の値上げ\n【実施日】2026年12月1日より\n\nお客様にはご負担をおかけいたしますが、品質維持のため何卒ご理解賜りますようお願い申し上げます。\n今後とも変わらぬご愛顧を心よりお願い申し上げます。" },

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "店舗情報・アクセス",
+  description: "BONSAI KITCHEN TAKAMATSU は高松市田町3-20。ことでん「片原町駅」より徒歩5分。営業時間・地図・お問い合わせ（TEL 087-873-2229）をご案内します。",
+  alternates: { canonical: "/access" },
+};
 
 export default function AccessPage() {
   const { contact, hours } = siteConfig;

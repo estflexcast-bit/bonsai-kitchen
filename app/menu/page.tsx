@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import MenuThumb from "./MenuThumb";
+
+export const metadata: Metadata = {
+  title: "メニュー",
+  description: "唐揚げ弁当・チキン南蛮弁当・のり弁当・盆栽弁当など、高松市田町の手作り弁当のお品書き。ランチ／ディナーの価格、テイクアウト、追加注文もご案内します。",
+  alternates: { canonical: "/menu" },
+};
 
 type MenuItem = {
   name: string;

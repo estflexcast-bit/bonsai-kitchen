@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import { siteConfig } from "@/lib/config";
+
+export const metadata: Metadata = {
+  title: "ご注文",
+  description: "前日12時までのご注文で翌日のお弁当をご用意します。BONSAI KITCHEN TAKAMATSU（高松市田町）のお弁当は公式LINEから簡単にご注文いただけます。",
+  alternates: { canonical: "/order" },
+};
 
 const LineIcon = ({ className, color }: { className?: string; color?: string }) => (
   <svg viewBox="0 0 24 24" className={className} fill={color ?? "currentColor"} xmlns="http://www.w3.org/2000/svg">
